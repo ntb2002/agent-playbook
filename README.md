@@ -12,23 +12,25 @@ Work is **issues** in a **tracker** (Linear for ventures, GitHub Issues for solo
 
 | Path | What |
 |---|---|
-| [`PLAYBOOK.md`](PLAYBOOK.md) | The doctrine: seven principles, organizing work, tracker rules, lanes, automation primitives, orchestration roles. **The rules.** |
+| [`PLAYBOOK.md`](PLAYBOOK.md) | The doctrine: eight principles, autonomy tiers, organizing work, tracker rules, lanes, automation primitives, orchestration roles. **The rules.** |
 | [`docs/surfaces.md`](docs/surfaces.md) | Which product fills which role *this quarter*, with verified facts and gotchas. Dated and expected to rot. |
+| [`docs/reviews/`](docs/reviews/) | Dated, point-in-time reviews of the doctrine. Proposals in them change nothing until a later PR adopts them. |
 | [`CHANGELOG.md`](CHANGELOG.md) | Why each doctrine change was made. One entry per merged doctrine PR. The playbook's memory. |
-| [`FRICTION.md`](FRICTION.md) | Append-only log of what was clunky or wrong in practice. Where changes come from. |
+| [`FRICTION.md`](FRICTION.md) | Append-only log of what was clunky or wrong in practice, each entry pointing at its fix PR (due within 24 hours). |
 | [`templates/`](templates/) | Copy-ready files for a repo: `AGENTS.md` constitution, `VISION.md`, `DECISIONS.md`, `docs/`, `plans/`, CI, hooks, rules, skills, subagent, PR template, coordinator brief, automation prompts. |
 | [`templates/SETUP.md`](templates/SETUP.md) | Per-project checklist: venture cell, tracker at bootstrap, GitHub hardening, cloud agents, earned machinery, phone orchestration, iOS. |
 | [`overlays/`](overlays/) | Platform overlays layered by `bootstrap.sh` flags (`--ios`: Xcode MCP + iOS agent conventions). |
 | [`bootstrap.sh`](bootstrap.sh) | Scaffold a new repo from the templates. |
 | [`sync.sh`](sync.sh) | Push the ritual layer (skills, subagent, model policy, guard hooks) into an existing repo as a reviewable diff. |
 
-## Three tiers of repo
+## Tiers of repo
 
 - **Below the line** — throwaway scripts, one-evening experiments. `AGENTS.md` only. No tracker, no PRs. Outside the rituals.
+- **Experiment** — one bet a coordinator builds end to end, unattended (a product variant, a prototype). Outcome statement, CI with a smoke test, guard hooks. The coordinator merges its own green PRs in that repo; Nathan judges the result.
 - **On the playbook** — anything you'll come back to. `VISION.md`, `AGENTS.md`, a **declared tracker**, the rituals, branch → PR, pre-commit hook, `DECISIONS.md`. The loop from the first commit. **Linear** when the work has stakeholders beyond you (ventures); **GitHub Issues** when you're the only one (tools, MCP servers, open source). Same playbook either way.
 - **Hardened** — when the codebase can break: + CI, branch protection, secret scanning; with real users: + staging, platform CI.
 
-Coordinator, automations, and bot reviewer are not tiers. Each turns on when its trigger fires (`PLAYBOOK.md` → *Earned machinery*).
+Coordinator, automations, and bot reviewer are not tiers. Each turns on when its trigger fires (`PLAYBOOK.md` → *Earned machinery*). A repo with a coordinator also declares an **autonomy tier** — **Production** (Nathan reviews every PR), **Internal** (the coordinator merges to its own branch, Nathan reviews the demo), or **Experiment** — which sets who merges (`PLAYBOOK.md` → *Autonomy tiers*).
 
 ## Quick start
 
@@ -59,15 +61,16 @@ Agent Skills in `.agents/skills/<name>/SKILL.md` (Claude Code follows the `.clau
 
 **Subagent:** `.claude/agents/code-review.md` — read-only reviewer against the repo's actual conventions and the issue's gate; returns `BLOCK` / `APPROVE-WITH-FIXES` / `APPROVE`. The same review unattended on every PR is the `pr-review` automation (earned). **`.claude/agents/evaluator.md`** *(browser products)* drives the running app against the acceptance criteria and returns `PASS` or the failed criterion with evidence. Executors call both without asking: agents are autonomous inside the box (`PLAYBOOK.md` → *Autonomy inside the box*).
 
-**Coordinator:** `templates/docs/coordinator.md` — the one-page brief for a Cursor Project, off by default. Pulls from Todo, plans Deep-lane issues, dispatches, watches PRs to green, verifies evidence, reports. Never writes code, never merges.
+**Coordinator:** `templates/docs/coordinator.md` — the one-page brief for a Cursor Project, off by default. Owns an outcome: pulls from Todo, plans Deep-lane issues, dispatches, watches PRs to green, verifies evidence, reports. Never writes code. Whether it merges is set by the repo's autonomy tier.
 
 ## Non-negotiables (every lane, every repo on the playbook)
 
 - A tracker issue as the record. Issues live in the declared tracker and nowhere else.
 - One issue = one branch `<issue-id>-<slug>` = one PR. `main` is sacred.
 - Gate evidence on the PR, tiered `[CI]` / `[ARTIFACT]` / `[MANUAL]`, judgeable in ~30 seconds on a small screen (so it's fast on a laptop too). Only tag what a tool the agent actually has can produce.
-- Agents never move issue status by hand, with three exceptions: undoing their own mistake, the Fast lane, and Todo → In Progress when a human starts `/build-unit` or `/start-unit` on that issue. Humans click every approval.
-- One issue being built per repo at a time. Open PRs awaiting review don't count.
+- Production tier: agents never move issue status by hand, with three exceptions: undoing their own mistake, the Fast lane, and Todo → In Progress when a human starts `/build-unit` or `/start-unit` on that issue. Humans click every approval. (Internal and Experiment: the coordinator moves status in its own repo.)
+- Rules that matter are enforced in code (hooks, required checks, deny lists, smoke tests). No agent grades its own work.
+- Review capacity is the limit: one issue being built at a time in a human-driven repo; in a coordinator-run repo, a review budget Nathan sets.
 - Execution agents never read the thinking layer.
 
 ## Reference implementation and sandbox
@@ -76,6 +79,6 @@ Agent Skills in `.agents/skills/<name>/SKILL.md` (Claude Code follows the `.clau
 
 ## How this repo changes
 
-One **steward** — a Claude Code agent (strong tier) launched in this repo — owns doctrine and templates. The one exception: a Cursor thread that has verified how a Cursor feature actually behaves may open a narrow PR fixing that fact, with its own `CHANGELOG.md` entry. Direction comes from Nathan and the Chief of Staff; the steward turns decisions into text, keeps `FRICTION.md` and `CHANGELOG.md`, and pushes back when a decision has an implementation problem. Everyone else who hits friction — a Cursor thread, a venture agent, a human — appends to `FRICTION.md` with the exact correction if they know it. Friction is reviewed every two weeks; the steward proposes, Nathan decides, the change ships as a PR that Nathan merges. Doctrine first (`PLAYBOOK.md`), then templates, then `sync.sh` into a venture as a separate reviewed step. Doctrine PRs never sync into a venture.
+**Doctrine ownership is under review** (`docs/reviews/2026-11-os-re-evaluation.md` §6). Until Nathan decides: Nathan owns doctrine and merges every doctrine PR; a Claude Code session launched in this repo authors changes; the Steward Grok Bot monitors and does not edit doctrine. A Cursor thread that has verified how a Cursor feature actually behaves may open a narrow PR fixing that fact, with its own `CHANGELOG.md` entry. **Friction gets a fix PR within 24 hours from whoever owns the thing that rubbed**, and its `FRICTION.md` entry links that PR; there is no periodic review. Doctrine first (`PLAYBOOK.md`), then templates, then `sync.sh` into a venture as a separate reviewed step. Doctrine PRs never sync into a venture.
 
 Doctrine is written in **roles** (tracker, coordinator, executor, reviewer, supervisor). Product names live in `docs/surfaces.md` so a vendor shipping a feature changes one dated file, not the rules.

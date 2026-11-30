@@ -1,6 +1,6 @@
 # Friction log
 
-> Append-only. What was clunky, wrong, or missing when the playbook met reality. Anyone — a Cursor thread, a venture agent, a human — appends here; **the steward edits doctrine** (Cursor threads may PR verified Cursor-mechanics corrections directly). Reviewed with the Chief of Staff every two weeks; the steward proposes changes from it, Nathan decides. When an entry is resolved, add a `→ resolved:` line pointing at the PR; don't delete it.
+> Append-only. What was clunky, wrong, or missing when the playbook met reality. **Friction gets a fix PR within 24 hours from its owner**: a venture's own files → that repo's coordinator (or the agent that hit it); this repo's doctrine or templates → the doctrine author (`PLAYBOOK.md` → *Doctrine ownership and the friction loop*). Cursor threads may PR verified Cursor-mechanics corrections directly. Write the entry with its fix PR (`→ fix: #n`), or with one line on why it can't be fixed in a day and the issue that tracks it. When an entry is resolved, add a `→ resolved:` line pointing at the PR; don't delete it. *(Until Nov 30, 2026, entries were reviewed every two weeks; that review is retired.)*
 >
 > Entry format: `### YYYY-MM-DD · <repo> · <one-line summary>` then: what happened, which doctrine section it touches, the exact correction if you know it.
 

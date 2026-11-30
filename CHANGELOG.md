@@ -2,6 +2,19 @@
 
 > One entry per merged doctrine PR: date, what was decided, why. This is the steward's memory and the only place the playbook's history lives. Newest at the top. `PLAYBOOK.md` says what the rule is; this file says why it became the rule.
 
+## 2026-11-30 — Re-evaluation against the Renaissance OS: autonomy tiers, rules in code, review budget, 24-hour friction loop
+
+**Decided by:** Nathan, Nov 29 (the OS design). The playbook assumed one human approving each step in each repo. The OS gives agents outcomes, sorts projects into autonomy tiers, and names Nathan's review capacity as the real limit. The full review, with a keep / move to code / tier-specific / retire verdict for every principle and major rule, is `docs/reviews/2026-11-os-re-evaluation.md`. This entry covers only what the PR adopts.
+
+- **Autonomy tiers** (principle 2): **Production** (the human reviews every PR), **Internal** (the coordinator merges to its own integration branch; the human reviews a demo and merges to `main`), **Experiment** (the coordinator merges its own green PRs; the human judges the result). Tiers have names, never numbers, because NOVA's portfolio "Tier 2" already exists.
+- **Experiment joins the maturity ladder** between below the line and on the playbook: an outcome statement, CI with a real smoke test, and guard hooks. It never deploys to real users, spends, sends, or touches another repo, and a SmartSport variant is its own repo. Merge-on-green has to be a script, because GitHub Free doesn't enforce rulesets on private repos.
+- **Principle 8: rules that matter live in code, and outside judges grade the work.** It is scoped to the few rules that are expensive to break, so it doesn't contradict "guidance, not bans".
+- **WIP becomes a review budget** in coordinator-run repos, set by Nathan in `docs/coordinator.md`. Human-driven repos keep one build at a time. Experiments are bounded by time and spend caps instead.
+- **Coordinators own outcomes.** Whether they merge is set by the tier, never by the coordinator. Production-tier coordinators keep every existing restriction.
+- **Friction gets a fix PR within 24 hours from its owner.** The biweekly review is retired. The last `FRICTION.md` entry (Nov 14) went straight to a fix PR (#23); this makes that the norm.
+- **Doctrine ownership is marked under review.** The README and `docs/surfaces.md` said a Claude Code agent was the steward. The Steward is a Grok Bot that monitors, and nobody had owned doctrine. Interim: Nathan owns it, a Claude Code session here authors changes, and the Steward monitors. "Chief of Staff" is dropped from the direction line until Medici exists.
+- **Not adopted here (proposals in the review):** lane recalibration (24 of 27 labelled NOVA issues are Deep, and every one is `strong`), the coordinator brief for an always-on agent, and the future steward folder agent. Templates and `sync.sh` are untouched. Their follow-ups are listed in the review's §8.
+
 ## 2026-11-14 — `/build` is now `/build-unit`
 
 **Decided by:** Nathan, Nov 14. On NOVA, Cursor never loaded a skill named `build`: not in Customize → Skills, not in the `/` menu. An identical copy named `build-test` loaded. Claude Code ran `/build` fine. Same lesson as `/plan` → `/spec` (Sept 30), from the other tool.
