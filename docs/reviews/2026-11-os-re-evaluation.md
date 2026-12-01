@@ -93,7 +93,7 @@ A repo built around one bet: a SmartSport variant, an Ink & Steel prototype, a c
 
 ---
 
-## 3. Lane calibration *(proposal)*
+## 3. Lane calibration *(adopted Dec 1, written into `PLAYBOOK.md` → *Proportional rigor* and the `/spec` template)*
 
 **Finding.** In NOVA's Linear, 24 labelled issues are `deep` and 3 are `standard`. **Every Deep issue is also `strong` tier.** No Deep issue builds on `mid`, so the "a Deep plan can lower the build's tier" rule has never fired.
 
@@ -189,7 +189,7 @@ NOVA's trigger has fired: Todo holds more than Nathan can keep in his head, and 
 1. **Templates:** a tier line in the `AGENTS.md` landing pad, the WIP line, `coordinator.md` per §4, a per-tier deny list, and an Experiment outcome section.
 2. **`sync.sh`:** stale patterns for "WIP limit: one issue" and "steward is a Claude Code agent".
 3. **Playbook CI:** a protected-paths check that writes the PR section and requires a label; a FRICTION-age check.
-4. **Lane recalibration** (§3) and the **coordinator brief** (§4), once Nathan decides.
+4. The **coordinator brief** (§4), once Nathan decides. Lane recalibration (§3) was adopted Dec 1.
 
 ---
 

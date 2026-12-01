@@ -2,7 +2,7 @@
 
 The operating standard for building software with AI coding agents across Nathan's ventures and tools. One loop, applied the same way in every repo, designed for a founder who orchestrates several agents and needs to be able to review from anywhere, phone included.
 
-If you are new here — human or agent — read this file, then [`PLAYBOOK.md`](PLAYBOOK.md), then [`FRICTION.md`](FRICTION.md). That is the whole onboarding.
+If you are new here — human or agent — read the seven rules every agent follows, coding or not (renaissance-agents [`RULES.md`](https://github.com/ntb2002/renaissance-agents/blob/main/RULES.md)), then this file, then [`PLAYBOOK.md`](PLAYBOOK.md), then [`FRICTION.md`](FRICTION.md). That is the whole onboarding.
 
 ## The idea in one paragraph
 
@@ -12,7 +12,7 @@ Work is **issues** in a **tracker** (Linear for ventures, GitHub Issues for solo
 
 | Path | What |
 |---|---|
-| [`PLAYBOOK.md`](PLAYBOOK.md) | The doctrine: eight principles, autonomy tiers, organizing work, tracker rules, lanes, automation primitives, orchestration roles. **The rules.** |
+| [`PLAYBOOK.md`](PLAYBOOK.md) | The coding doctrine: eight principles, autonomy tiers and review levels, the trust ledger, risk floors, merges, organizing work, tracker rules, lanes, automation primitives, orchestration roles. |
 | [`docs/surfaces.md`](docs/surfaces.md) | Which product fills which role *this quarter*, with verified facts and gotchas. Dated and expected to rot. |
 | [`docs/reviews/`](docs/reviews/) | Dated, point-in-time reviews of the doctrine. Proposals in them change nothing until a later PR adopts them. |
 | [`CHANGELOG.md`](CHANGELOG.md) | Why each doctrine change was made. One entry per merged doctrine PR. The playbook's memory. |
@@ -69,7 +69,7 @@ Agent Skills in `.agents/skills/<name>/SKILL.md` (Claude Code follows the `.clau
 - One issue = one branch `<issue-id>-<slug>` = one PR. `main` is sacred.
 - Gate evidence on the PR, tiered `[CI]` / `[ARTIFACT]` / `[MANUAL]`, judgeable in ~30 seconds on a small screen (so it's fast on a laptop too). Only tag what a tool the agent actually has can produce.
 - Production tier: agents never move issue status by hand, with three exceptions: undoing their own mistake, the Fast lane, and Todo → In Progress when a human starts `/build-unit` or `/start-unit` on that issue. Humans click every approval. (Internal and Experiment: the coordinator moves status in its own repo.)
-- Rules that matter are enforced in code (hooks, required checks, deny lists, smoke tests). No agent grades its own work.
+- Rules that matter are enforced in code (hooks, required checks, deny lists, the merge script, smoke tests). No agent grades its own work. Risk floors need a human at any review level.
 - Review capacity is the limit: one issue being built at a time in a human-driven repo; in a coordinator-run repo, a review budget Nathan sets.
 - Execution agents never read the thinking layer.
 
@@ -79,6 +79,6 @@ Agent Skills in `.agents/skills/<name>/SKILL.md` (Claude Code follows the `.clau
 
 ## How this repo changes
 
-**Doctrine ownership is under review** (`docs/reviews/2026-11-os-re-evaluation.md` §6). Until Nathan decides: Nathan owns doctrine and merges every doctrine PR; a Claude Code session launched in this repo authors changes; the Steward Grok Bot monitors and does not edit doctrine. A Cursor thread that has verified how a Cursor feature actually behaves may open a narrow PR fixing that fact, with its own `CHANGELOG.md` entry. **Friction gets a fix PR within 24 hours from whoever owns the thing that rubbed**, and its `FRICTION.md` entry links that PR; there is no periodic review. Doctrine first (`PLAYBOOK.md`), then templates, then `sync.sh` into a venture as a separate reviewed step. Doctrine PRs never sync into a venture.
+**Doctrine ownership is under review** (`docs/reviews/2026-11-os-re-evaluation.md` §6). Until Nathan decides: Nathan owns doctrine and merges every doctrine PR; a Claude Code session launched in this repo authors changes; the Steward Grok Bot monitors and does not edit doctrine. A Cursor thread that has verified how a Cursor feature actually behaves may open a narrow PR fixing that fact, with its own `CHANGELOG.md` entry. Friction follows `RULES.md` rule 7: a fix PR from whoever owns the thing that rubbed, linked from its `FRICTION.md` entry. Doctrine first (`PLAYBOOK.md`), then templates, then `sync.sh` into a venture as a separate reviewed step. Doctrine PRs never sync into a venture.
 
 Doctrine is written in **roles** (tracker, coordinator, executor, reviewer, supervisor). Product names live in `docs/surfaces.md` so a vendor shipping a feature changes one dated file, not the rules.

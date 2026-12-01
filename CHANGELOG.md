@@ -2,6 +2,20 @@
 
 > One entry per merged doctrine PR: date, what was decided, why. This is the steward's memory and the only place the playbook's history lives. Newest at the top. `PLAYBOOK.md` says what the rule is; this file says why it became the rule.
 
+## 2026-12-01 — Universal rules move to renaissance-agents; coding parts of the draft constitution merge in; lanes recalibrated
+
+**Decided by:** Nathan, Dec 1. The draft constitution (`CONSTITUTION.draft.md`, never merged) stretched coding rules over every agent. Seven rules that apply to every agent, coding or not, now live in renaissance-agents `RULES.md`. This playbook keeps only what is specific to code and links to them instead of restating them. The repo becomes `coding-playbook` after this PR merges.
+
+- **Review levels** (Step / PR / Demo / Result / Paused) join principle 2. Each autonomy tier names the level its work starts at: Production at PR, Internal at Demo, Experiment at Result.
+- **The trust ledger** moves a level per agent and kind of work. New work starts in shadow. Promotion is the human's call, and demotion is automatic and one level, on a revert, an escaped bug, a contradicted claim or a guard violation. A second strike pauses that kind of work.
+- **Risk floors for code** replace the old edge list in *The edges*. Floors need a human at any level, and the reviewer may raise a change's risk but never lower it. Sending, spending, publishing and a collaborator's work are `RULES.md` rule 3.
+- **Merges** (principle 6): the merge script is the only path to `main`, a GitHub Action reverts any push that skipped it, and agents act through a bot identity whose approvals never count as a human's.
+- **Evidence** (principle 4): "done" adds what was not verified, and a run that failed its own checks is recorded as a failure.
+- **Loadouts** (principle 5): tools join a role's loadout only after a Lab trial, and a skill is retired when the model passes its evals without it.
+- **Lanes (review §3, adopted):** Deep only for work that's expensive to reverse after merge. `strong` tier is no longer a Deep trigger, so hard but reversible work is Standard with a strong builder. "When unsure, go one lane deeper" is retired. Outside Deep, plan approval is async at the PR. The `/spec` template's Deep trigger line matches.
+- **Dropped as universal:** the 24-hour friction rule and the outward-action list are now links to `RULES.md` rules 7 and 3. Charters, cards, roles (Medici, Integrity, the Bench) and the attention dials stayed out: they aren't coding rules.
+- **Shorter, not longer:** `PLAYBOOK.md` went from 8,395 to 8,380 words. Wordy passages were tightened to make room, and no rule was removed.
+
 ## 2026-11-30 — Re-evaluation against the Renaissance OS: autonomy tiers, rules in code, review budget, 24-hour friction loop
 
 **Decided by:** Nathan, Nov 29 (the OS design). The playbook assumed one human approving each step in each repo. The OS gives agents outcomes, sorts projects into autonomy tiers, and names Nathan's review capacity as the real limit. The full review, with a keep / move to code / tier-specific / retire verdict for every principle and major rule, is `docs/reviews/2026-11-os-re-evaluation.md`. This entry covers only what the PR adopts.

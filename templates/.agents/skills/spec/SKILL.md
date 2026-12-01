@@ -64,7 +64,7 @@ For an issue that is still thin (title, one-line intent, `blocked by`). This is 
 
 ## Build plan: expand one specified Deep-lane issue
 
-**Deep lane only.** Standard-lane issues don't get a plan file — the issue is the spec and `/start-unit` reads it directly. Use this when the issue is ambiguous, risky, cross-cutting, `strong` tier, or touches prompts, safety, schema, or auth. If the issue turns out to be Standard-lane, say so and stop; don't write a plan nobody needs.
+**Deep lane only.** Standard-lane issues don't get a plan file — the issue is the spec and `/start-unit` reads it directly. Use this only when a wrong approach is expensive to reverse after merge (`PLAYBOOK.md` → *Proportional rigor*): a migration of persisted user data, auth, safety behavior, user-facing prompts in a Production repo, a new `DECISIONS.md` call, or a gate that needs the human to choose. Hard but reversible work, `strong` tier included, is Standard. If the issue turns out to be Standard-lane, say so and stop; don't write a plan nobody needs.
 
 1. Read the issue — title, description, acceptance criteria, comments (Linear MCP `get_issue`, or `gh issue view <n> --comments`). Answered questions were already folded at the start of the run. If acceptance criteria are missing or ambiguous, **stop and say what's missing**. If a plan branch `origin/<issue-id>-<slug>` already exists, don't write a second plan: link it, and revise it only if the human asked for changes in comments.
 2. Read `VISION.md` (scope fence), `AGENTS.md`, `docs/architecture.md` for the area, `DECISIONS.md`, and the code the issue touches. If the issue violates the scope fence, stop and flag it.
