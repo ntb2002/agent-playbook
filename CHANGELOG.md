@@ -14,7 +14,8 @@
 - **Loadouts** (principle 5): tools join a role's loadout only after a Lab trial, and a skill is retired when the model passes its evals without it.
 - **Lanes (review §3, adopted):** Deep only for work that's expensive to reverse after merge. `strong` tier is no longer a Deep trigger, so hard but reversible work is Standard with a strong builder. "When unsure, go one lane deeper" is retired. Outside Deep, plan approval is async at the PR. The `/spec` template's Deep trigger line matches.
 - **Dropped as universal:** the 24-hour friction rule and the outward-action list are now links to `RULES.md` rules 7 and 3. Charters, cards, roles (Medici, Integrity, the Bench) and the attention dials stayed out: they aren't coding rules.
-- **Shorter, not longer:** `PLAYBOOK.md` went from 8,395 to 8,380 words. Wordy passages were tightened to make room, and no rule was removed.
+- **Planned, not built:** the trust ledger, merge script, revert Action, bot identity and risk-floor file are each marked "(planned, not built yet)", so the doctrine doesn't claim machinery that doesn't exist. Until the merge script exists, Nathan merges.
+- **Not longer:** `PLAYBOOK.md` went from 8,395 to 8,394 words. Wordy passages were tightened to make room, and no rule was removed.
 
 ## 2026-11-30 — Re-evaluation against the Renaissance OS: autonomy tiers, rules in code, review budget, 24-hour friction loop
 

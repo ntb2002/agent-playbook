@@ -62,7 +62,7 @@ The ladder says what a repo *has*. Its **autonomy tier** says who decides what m
 | **Internal** | The OS itself and internal tools | Demo | Merges green unit PRs into **its own integration branch**, moves status in its own repo. | Reviews a **demo** of the integration branch, then merges it to `main`. |
 | **Experiment** | One bet built end to end, usually overnight | Result | Builds end to end, logs product calls in `DECISIONS.md`, **merges its own PRs to `main` when every required check is green**. Never touches another repo (a SmartSport variant is its own repo, never the sandbox). | **Judges the result** from a demo link or recording plus a short result note, then promotes, parks, or archives it. |
 
-**The trust ledger** moves the level per agent and kind of work ("Frontend on NOVA, UI changes"): one record holding the current level, the track record behind it, and every promotion and demotion with its reason. A new agent or kind of work starts in **shadow**: it says what it would do and a human acts, until there's a record to judge. **Promotion** is the human's call, offered for one-tap approval with the record in front of them; the system never promotes itself. **Demotion** is automatic and immediate, one level, on a revert, a bug that escaped review, a judge contradicting the agent's claim, or a guard violation. A second strike in the same kind of work pauses it until the human looks. **Risk floors** (*The edges*) override every level.
+**The trust ledger** (planned, not built yet) moves the level per agent and kind of work ("Frontend on NOVA, UI changes"): one record holding the current level, the track record behind it, and every promotion and demotion with its reason. A new agent or kind of work starts in **shadow**: it says what it would do and a human acts, until there's a record to judge. **Promotion** is the human's one-tap call, with the record in front of them; the system never promotes itself. **Demotion** is automatic and immediate, one level, on a revert, a bug that escaped review, a judge contradicting the agent's claim, or a guard violation. A second strike in the same kind of work pauses it until the human looks. **Risk floors** (*The edges*) override every level.
 
 What doesn't vary by tier or level: one issue or unit = one branch = one PR, gate evidence on the PR, protected checks, loop bounds, and *Outside judges* (principle 8). A promoted Experiment moves onto the playbook and picks Production or Internal.
 
@@ -102,8 +102,8 @@ One issue = one branch (`<issue-id>-<slug>`) = one PR. Never commit to `main` (i
 
 **Merges are enforced in code**, because GitHub Free doesn't enforce rulesets on private repos (`docs/surfaces.md`):
 
-- **The merge script is the only path to `main`.** It merges by review level and risk floors, and only after checking the required checks on the exact commit being merged. A GitHub Action reverts and alerts on any push to `main` that skipped it.
-- **Agents act through a bot identity**, never a person's account. A bot's approval never counts as a human's, and an approval covers one commit.
+- **The merge script (planned, not built yet) is the only path to `main`.** It merges by review level and risk floors, only after the required checks pass on the exact commit. A GitHub Action (planned, not built yet) reverts and alerts on any push to `main` that skipped it.
+- **Agents act through a bot identity** (planned, not built yet), never a person's account. A bot's approval never counts as a human's, and an approval covers one commit.
 
 ### 7. One source of truth across tools
 
@@ -248,7 +248,7 @@ Within an approved issue, on that issue's branch, an agent may, without asking:
   - prompts and AI behavior in shipped products;
   - new dependencies, and anything that downloads and runs code.
 
-  The floor list lives in a file that code reads: the merge script, the hooks and the reviewer. The reviewer may raise a change's risk; nothing may lower it.
+  The floor list lives in a file that code reads (planned, not built yet): the merge script, the hooks and the reviewer. The reviewer may raise a change's risk; nothing may lower it.
 
 Machinery (coordinator, automations, bot reviewer, any fleet of agents) is still earned by trigger (*Earned machinery*), for **overhead, not safety**. One agent looping hard inside a well-drawn box is not machinery.
 
