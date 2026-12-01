@@ -2,6 +2,10 @@
 
 > One entry per merged doctrine PR: date, what was decided, why. This is the steward's memory and the only place the playbook's history lives. Newest at the top. `PLAYBOOK.md` says what the rule is; this file says why it became the rule.
 
+## 2026-12-01 — Renamed to coding-playbook
+
+**Decided by:** Nathan, Dec 1. The rules every agent follows now live in renaissance-agents `RULES.md`, so this repo holds only the coding doctrine, and its name says so. GitHub redirects the old `agent-playbook` URLs, and the local folder is `~/Developer/coding-playbook`. Dated records (`FRICTION.md` entry headers, the Nov 30 review, older CHANGELOG entries) keep the old name, because that was the repo's name then.
+
 ## 2026-12-01 — Universal rules move to renaissance-agents; coding parts of the draft constitution merge in; lanes recalibrated
 
 **Decided by:** Nathan, Dec 1. The draft constitution (`CONSTITUTION.draft.md`, never merged) stretched coding rules over every agent. Seven rules that apply to every agent, coding or not, now live in renaissance-agents `RULES.md`. This playbook keeps only what is specific to code and links to them instead of restating them. The repo becomes `coding-playbook` after this PR merges.

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Scaffold a new project from the agent-playbook templates.
+# Scaffold a new project from the coding-playbook templates.
 # Usage: ./bootstrap.sh <target-dir> "<Project Name>" "<one-liner>" [--tracker linear|github] [--ios]
 #   --tracker  which tracker the repo declares in AGENTS.md (default: linear).
 #              linear = ventures (stakeholders beyond you); github = solo tools, MCP servers, open source.

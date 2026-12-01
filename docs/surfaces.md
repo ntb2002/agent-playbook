@@ -52,7 +52,7 @@
   - Edit-deny also covers `sed`, `tee`, and `>` redirects in Bash, but **not** a script that opens the file itself (Python, Node). For an OS-level guarantee, use the sandbox.
   - `.claude/` is a protected path: writes to it are never auto-approved (prompted in manual/`acceptEdits`, classifier-reviewed in auto), and allow rules don't change that. Cloud sessions ignore `bypassPermissions`/`dontAsk` from repo settings.
 - **Built-in `/plan` enters plan mode** (read-only; *verified in Claude Code's command reference, Sept 30*). A project skill named `plan` collided with it: `/plan NV-2` put the agent in plan mode, where it could only propose writing the plan file. The ritual is `/spec`. Check the command reference before naming a new skill, and check that Cursor lists it too (see *Cursor*: a skill named `build` never loads there).
-- **Doctrine author:** a Claude Code session launched inside `agent-playbook`. *(Nov 30: the "Steward" is a Grok Bot that monitors; doctrine ownership is under review — `docs/reviews/2026-11-os-re-evaluation.md` §6.)*
+- **Doctrine author:** a Claude Code session launched inside `coding-playbook`. *(Nov 30: the "Steward" is a Grok Bot that monitors; doctrine ownership is under review — `docs/reviews/2026-11-os-re-evaluation.md` §6.)*
 
 ## Codex / ChatGPT
 
