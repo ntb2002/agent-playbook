@@ -1,4 +1,4 @@
-# agent-playbook
+# coding-playbook
 
 The operating standard for building software with AI coding agents across Nathan's ventures and tools. One loop, applied the same way in every repo, designed for a founder who orchestrates several agents and needs to be able to review from anywhere, phone included.
 

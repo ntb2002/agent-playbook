@@ -25,7 +25,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Fail until this workflow is customized
         run: |
-          echo "::error::This workflow is still the agent-playbook placeholder."
+          echo "::error::This workflow is still the coding-playbook placeholder."
           echo "Replace templates/.github/workflows/ci.yml (in your repo: .github/workflows/ci.yml)"
           echo "with real lint and test steps for your stack. See SETUP.md and the examples"
           echo "commented at the bottom of this file."
